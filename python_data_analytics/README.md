@@ -5,7 +5,23 @@ Using **VS Code and Python**, I leveraged **Pandas and NumPy** for data processi
 
 The resulting customer segments can help LGS identify its most valuable customers, better understand different customer groups, and design targeted marketing campaigns to improve customer retention, encourage repeat purchases, and support revenue growth.
 
+# Prerequisites
+1. Obtain data from below link and insert them into database
+```
+wget https://raw.githubusercontent.com/jarviscanada/jarvis_data_eng_demo/feature/data/python_data_wrangling/psql/retail.sql
 
+# start your db instance then run the following
+# to load retail data to psql instance 
+psql -h hostname -p portnumber -U username databasename -f retail.sql
+```
+2. Obtain data from below link and put it under data folder
+```
+wget https://raw.githubusercontent.com/jarviscanada/jarvis_data_eng_demo/feature/data/python_data_wrangling/data/online_retail_II.csv
+```
+3. Install dependencies
+```
+python -m pip install -r requirements.txt
+```
 
 # Implementaion
 ## Project Architecture
