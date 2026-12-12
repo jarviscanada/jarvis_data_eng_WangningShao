@@ -12,28 +12,25 @@ The core technologies used which include **Bash scripting** for collecting host 
 ./scripts/psql_docker.sh stop
 ./scripts/psql_docker.sh create db_username db_password
 ```
-2. Create tables using ddl.sql with database name host_agent
-- Create a host_agent database use psql CLI
+2. Create host_agent database
 ```
--- connect to the psql instance
-psql -h localhost -U postgres -W
+psql -h psql_host -U psql_username -W
 
--- create a database
 postgres=# CREATE DATABASE host_agent;
 ```
-- Exit the psql then create host_info and host_usage tables, if not in linux_sql folder update sql/ddl.sql path
+3. Create tables using ddl.sql with database name host_agent
 ```
 psql -h psql_host -U psql_username -d host_agent -W -f sql/ddl.sql
 ```
-3. Insert hardware specs data into the database using host_info.sh
+4. Insert hardware specs data into the database using host_info.sh
 ```
 ./scripts/host_info.sh psql_host psql_port db_name psql_username psql_password
 ```
-4. Insert hardware usage data into the database using host_usage.sh
+5. Insert hardware usage data into the database using host_usage.sh
 ```
 ./scripts/host_usage.sh psql_host psql_port db_name psql_username psql_password
 ```
-5. Crontab setup
+6. Crontab setup
 ```
 Bash > crontab -e
 
